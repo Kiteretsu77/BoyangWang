@@ -7,9 +7,9 @@
   <title>Boyang Wang</title>
 
   <meta name="author" content="Boyang Wang">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=816">
 
-  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261212">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261215">
   <!-- <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>"
     > -->
@@ -28,7 +28,7 @@
             style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
             <tbody>
               <tr style="padding:0px">
-                <td style="padding:2.5%;width:63%;vertical-align:middle">
+                <td class="bio-copy">
                   <p style="text-align:center">
                     <name>Boyang Wang</name>
                   </p>
@@ -61,7 +61,7 @@
                   </p>
                 </td>
                 <!-- profile image -->
-                <td style="padding:2.5%;width:40%;max-width:40%">
+                <td class="bio-profile">
                   <a href="figs/avatar.jpg"><img style="width:100%;max-width:100%" alt="profile photo"
                       src="figs/avatar.jpg" class="hoverZoomLink"></a>
                   <p style="margin:6px 0 0;text-align:center;font-family:'Caveat',cursive;font-size:19px;color:#888">Taken in Northern Michigan, 2024</p>
@@ -263,14 +263,18 @@
                   </div>
 
                   <p>
-                    Codec pruning drops redundant condition tokens in video generation, for up to 8.4&times; faster denoising.
+                    Drop redundant condition tokens, keep the quality, generate faster on MiniMax H3-Ref2VA + H3-Image &amp; more
                   </p>
-                  <p style="color:#d0021b;margin-top:6px">
-                    <b>35k+</b> model downloads on Hugging Face &nbsp;·&nbsp; <b>4.3k+</b> code installs
+                  <p class="codec-stats">
+                    <b>46K</b> model downloads on Hugging Face &nbsp;·&nbsp; <b>100K+</b> ZeroGPU runs
                     <br>
-                    <b>170+</b> GitHub stars &nbsp;·&nbsp; <b>420+</b> likes on Hugging Face
-                    <br>
-                    Ported to C++ by the community (<a href="https://github.com/sfumato-ai/tela">tela</a>)
+                    <b>220+</b> GitHub stars &nbsp;·&nbsp; <b>450+</b> likes on Hugging Face
+                  </p>
+                  <p class="codec-community">
+                    Ported by the community (<a href="https://github.com/sfumato-ai/tela">tela</a>,
+                    <a href="https://github.com/modelscope/DiffSynth-Studio">DiffSynth-Studio</a>,
+                    <a href="https://github.com/deepbeepmeep/WanGP">WanGP</a>,
+                    <a href="https://github.com/Blizaine/Maestro">Maestro</a>)
                   </p>
                 </td>
               </tr>
@@ -791,6 +795,14 @@
   </table>
 
   <script>
+    // Fit the full two-column page into narrow desktop windows.
+    const page = document.querySelector("body > table");
+    function fitPage() {
+      page.style.zoom = Math.min(1, document.body.clientWidth / 800);
+    }
+    fitPage();
+    window.addEventListener("resize", fitPage);
+
     // Fill GitHub star counts into the code buttons (shields.io JSON is CORS-enabled and CDN-cached).
     document.querySelectorAll("a.pl-code[data-repo]").forEach(function (a) {
       fetch("https://img.shields.io/github/stars/" + a.dataset.repo + ".json")

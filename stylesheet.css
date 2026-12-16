@@ -361,19 +361,52 @@ a:active {
   display: none;
 }
 
-/* contact links under the profile photo: logo tiles, 2 per row, a little wider than the photo */
+.publications-table .codec-stats {
+  margin-top: 6px;
+  color: #d0021b;
+}
+
+.publications-table .codec-community {
+  margin-top: 4px;
+}
+
+.bio-copy,
+.bio-profile {
+  box-sizing: border-box;
+  padding: 20px 20px 32px;
+  vertical-align: bottom;
+}
+
+.bio-copy {
+  width: 63%;
+}
+
+.bio-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.bio-profile {
+  width: 37%;
+  padding-left: 10px;
+}
+
+.bio-profile img {
+  display: block;
+}
+
+/* Both columns of links fit inside the portrait. */
 .contacts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 8px;
-  margin: 14px -19px 0;
+  margin: 12px 0 0;
 }
 
 .contacts a.ct {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 9px;
+  gap: 6px;
+  padding: 9px 8px;
   border: 1px solid #e2e2e2;
   border-radius: 10px;
   background: #fff;
@@ -395,6 +428,11 @@ a:active {
 
 .contacts a.ct svg {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
+}
+
+/* Preserve the portrait and text columns when the viewport is narrow. */
+body > table {
+  min-width: 800px;
 }
